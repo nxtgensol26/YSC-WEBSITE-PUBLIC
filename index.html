@@ -8,7 +8,7 @@
     <meta name="description" content="Youth Speakers Club. Speak. Lead. Inspire.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -318,6 +318,116 @@
                 <p>Media Lead</p>
                 <small>Digital Media &amp; Visual Communication</small>
             </article>
+        </div>
+    </section>
+
+
+    <!-- ================= CAMPUS AMBASSADOR – CINEMATIC RECRUITMENT ================= -->
+    <section class="ca-hero" id="campus-ambassador" aria-labelledby="caTitle">
+        <!-- Full-bleed background video (desktop/TV 16:9 and mobile portrait 9:16) -->
+        <div class="ca-media" aria-hidden="true">
+            <video
+                class="ca-video"
+                id="caVideo"
+                autoplay
+                muted
+                loop
+                playsinline
+                webkit-playsinline
+                preload="metadata"
+                poster="campus-ambassador-poster.jpg"
+                tabindex="-1"
+            >
+                <source src="campus-ambassador-mobile.mp4" type="video/mp4" media="(max-width: 767px) and (orientation: portrait)">
+                <source src="campus-ambassador.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <!-- Cinematic atmospheric overlays (strictly #050505 / #ED101C / #FFFFFF) -->
+        <div class="ca-overlay-vignette" aria-hidden="true"></div>
+        <div class="ca-overlay-crimson" aria-hidden="true"></div>
+        <div class="ca-overlay-grain" aria-hidden="true"></div>
+        <div class="ca-light-streak" aria-hidden="true"></div>
+
+        <!-- Restrained floating red ember particles -->
+        <div class="ca-particles" aria-hidden="true">
+            <span class="ca-ember ca-e1"></span>
+            <span class="ca-ember ca-e2"></span>
+            <span class="ca-ember ca-e3"></span>
+            <span class="ca-ember ca-e4"></span>
+            <span class="ca-ember ca-e5"></span>
+            <span class="ca-ember ca-e6"></span>
+            <span class="ca-ember ca-e7"></span>
+            <span class="ca-ember ca-e8"></span>
+            <span class="ca-ember ca-e9"></span>
+            <span class="ca-ember ca-e10"></span>
+        </div>
+
+        <!-- Comic-panel inspired crimson framing lines -->
+        <div class="ca-frame ca-parallax-layer" aria-hidden="true">
+            <span class="ca-corner ca-corner-tl"></span>
+            <span class="ca-corner ca-corner-tr"></span>
+            <span class="ca-corner ca-corner-bl"></span>
+            <span class="ca-corner ca-corner-br"></span>
+            <span class="ca-edge-line ca-edge-left"></span>
+            <span class="ca-edge-line ca-edge-bottom"></span>
+        </div>
+
+        <!-- Top utility bar inside section -->
+        <div class="ca-top-meta">
+            <div class="ca-edition ca-reveal" style="--ca-delay: 0.05s">
+                <span class="ca-edition-dot" aria-hidden="true"></span>
+                <span>CAMPUS AMBASSADOR EDITION</span>
+            </div>
+
+            <div class="ca-logo-wrap ca-reveal" style="--ca-delay: 0.12s">
+                <img src="ysc logo.png" alt="Youth Speakers Club Official Logo" class="ca-logo" loading="lazy" decoding="async">
+            </div>
+        </div>
+
+        <!-- Main hero content positioned in the lower-left negative space -->
+        <div class="ca-content">
+            <p class="ca-eyebrow ca-reveal" style="--ca-delay: 0.18s">
+                <span class="ca-eyebrow-rule" aria-hidden="true"></span>
+                <span>YOUTH SPEAKERS CLUB PRESENTS</span>
+            </p>
+
+            <h2 class="ca-title" id="caTitle">
+                <span class="ca-title-line ca-title-lead ca-reveal" style="--ca-delay: 0.28s">BECOME A</span>
+                <span class="ca-title-line ca-title-main ca-reveal" style="--ca-delay: 0.38s">YSC <span class="ca-red">CAMPUS</span></span>
+                <span class="ca-title-line ca-title-main ca-red ca-reveal" style="--ca-delay: 0.48s">AMBASSADOR</span>
+            </h2>
+
+            <p class="ca-subhead ca-reveal" style="--ca-delay: 0.58s">
+                YOUR CAMPUS. YOUR VOICE. YOUR IMPACT.
+            </p>
+
+            <p class="ca-desc ca-reveal" style="--ca-delay: 0.68s">
+                Be the voice of change at your campus. Represent Youth Speakers Club, inspire young minds, lead initiatives and create opportunities for a generation that deserves to be heard.
+            </p>
+
+            <div class="ca-actions ca-reveal" style="--ca-delay: 0.78s">
+                <button type="button" class="ca-cta" id="caCtaBtn" aria-describedby="caCtaStatus">
+                    <span class="ca-cta-sheen" aria-hidden="true"></span>
+                    <span class="ca-cta-text">BECOME AN AMBASSADOR</span>
+                    <span class="ca-cta-arrow" aria-hidden="true">→</span>
+                </button>
+                <p class="ca-cta-status" id="caCtaStatus" role="status" aria-live="polite"></p>
+            </div>
+        </div>
+
+        <!-- Bottom subtle elements -->
+        <div class="ca-bottom-meta">
+            <p class="ca-tagline ca-reveal" style="--ca-delay: 0.86s">
+                SPEAK <i>•</i> LEAD <i>•</i> INSPIRE
+            </p>
+
+            <a href="#support" class="ca-scroll ca-reveal" style="--ca-delay: 0.92s" aria-label="Scroll to next section">
+                <span class="ca-scroll-label">SCROLL</span>
+                <span class="ca-scroll-track" aria-hidden="true">
+                    <span class="ca-scroll-runner"></span>
+                </span>
+            </a>
         </div>
     </section>
 
