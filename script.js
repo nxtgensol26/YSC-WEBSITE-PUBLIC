@@ -308,3 +308,99 @@ joinForm.addEventListener('submit', event => {
 
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
 });
+
+
+// --- Campus Ambassador Cinematic Section (scoped) ---
+(() => {
+    const section = document.getElementById('campus-ambassador');
+    if (!section) return;
+
+    const video = document.getElementById('caVideo');
+    const ctaBtn = document.getElementById('caCtaBtn');
+    const ctaStatus = document.getElementById('caCtaStatus');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mobilePortraitQuery = window.matchMedia('(max-width: 767px) and (orientation: portrait)');
+
+    // 1. Entrance reveal triggered when visitor scrolls to this section
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+        section.classList.add('ca-in');
+    } else {
+        const caObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    section.classList.add('ca-in');
+                    caObserver.unobserve(section);
+                }
+            });
+        }, { threshold: 0.18 });
+        caObserver.observe(section);
+    }
+
+    // 2. Adaptive video source + graceful autoplay fallback
+    if (video) {
+        let currentMode = null;
+
+        const syncVideoSource = () => {
+            const nextMode = mobilePortraitQuery.matches ? 'mobile' : 'desktop';
+            if (nextMode === currentMode) return;
+            currentMode = nextMode;
+
+            const desiredSrc = nextMode === 'mobile'
+                ? 'campus-ambassador-mobile.mp4'
+                : 'campus-ambassador.mp4';
+
+            if (video.getAttribute('src') !== desiredSrc) {
+                video.setAttribute('src', desiredSrc);
+                video.load();
+            }
+
+            const playPromise = video.play();
+            if (playPromise && typeof playPromise.catch === 'function') {
+                playPromise.catch(() => {
+                    // Autoplay blocked by browser policy — poster fallback stays visible cleanly.
+                });
+            }
+        };
+
+        syncVideoSource();
+        if (typeof mobilePortraitQuery.addEventListener === 'function') {
+            mobilePortraitQuery.addEventListener('change', syncVideoSource);
+        } else if (typeof mobilePortraitQuery.addListener === 'function') {
+            mobilePortraitQuery.addListener(syncVideoSource);
+        }
+    }
+
+    // 3. Subtle desktop pointer parallax (respects reduced motion)
+    if (!reducedMotion) {
+        let caRaf = null;
+        section.addEventListener('pointermove', event => {
+            if (event.pointerType === 'touch' || caRaf) return;
+            caRaf = requestAnimationFrame(() => {
+                const rect = section.getBoundingClientRect();
+                const x = (event.clientX - rect.left) / rect.width - 0.5;
+                const y = (event.clientY - rect.top) / rect.height - 0.5;
+                section.style.setProperty('--ca-px', (x * 26).toFixed(2) + 'px');
+                section.style.setProperty('--ca-py', (y * 20).toFixed(2) + 'px');
+                caRaf = null;
+            });
+        }, { passive: true });
+
+        section.addEventListener('pointerleave', () => {
+            section.style.setProperty('--ca-px', '0px');
+            section.style.setProperty('--ca-py', '0px');
+        });
+    }
+
+    // 4. Placeholder CTA feedback (no external URL or form connected yet)
+    if (ctaBtn && ctaStatus) {
+        let statusTimer = null;
+        ctaBtn.addEventListener('click', () => {
+            ctaStatus.textContent = 'Applications opening soon — stay tuned!';
+            ctaStatus.classList.add('is-visible');
+            if (statusTimer) clearTimeout(statusTimer);
+            statusTimer = setTimeout(() => {
+                ctaStatus.classList.remove('is-visible');
+            }, 4000);
+        });
+    }
+})();
